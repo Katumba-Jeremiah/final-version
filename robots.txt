@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /api/
+Disallow: /js/admin-config.js
+
+# Replace the address below with your live site address before publishing.
+Sitemap: https://YOUR-DOMAIN/sitemap.xml

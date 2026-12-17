@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Admin | Pinnacle Agribusiness</title>
+<link href="assets/favicon.png" rel="icon" type="image/png"/>
+<link href="css/styles.css" rel="stylesheet"/>
+<link href="css/pc.css" rel="stylesheet"/>
+<script>document.documentElement.dataset.theme=localStorage.getItem('pinnacle-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body class="adm-body">
+
+<!-- Sign in -->
+<section class="adm-login" id="login">
+<form class="adm-card" id="loginForm" autocomplete="on">
+<span class="brand" style="display:block;margin-bottom:22px"><img class="logo-light" src="assets/logo-light.png" alt="Pinnacle Agribusiness"/><img class="logo-dark" src="assets/logo-dark.png" alt="" aria-hidden="true"/></span>
+<h1>Staff sign in</h1>
+<p class="sub">Pinnacle admin control panel</p>
+<div class="field"><label for="u">USERNAME</label><input id="u" name="username" autocomplete="username" required/></div>
+<div class="field"><label for="p">PASSWORD</label><input id="p" name="password" type="password" autocomplete="current-password" required/></div>
+<button class="btn btn-green" type="submit" style="width:100%;justify-content:center">Sign in <span>→</span></button>
+<p class="adm-msg" id="loginMsg" role="status"></p>
+<p style="margin-top:18px;font-size:13px"><a href="index.html" style="color:var(--green);font-weight:700">← Back to website</a></p>
+</form>
+<form class="adm-card" id="setupForm" style="display:none" autocomplete="off">
+<span class="brand" style="display:block;margin-bottom:22px"><img class="logo-light" src="assets/logo-light.png" alt="Pinnacle Agribusiness"/><img class="logo-dark" src="assets/logo-dark.png" alt="" aria-hidden="true"/></span>
+<h1>First-time setup</h1>
+<p class="sub">Create the admin account for your server. You need the setup code from <b>api/config.php</b>.</p>
+<div class="field"><label for="s-token">SETUP CODE</label><input id="s-token" required/></div>
+<div class="field"><label for="s-user">CHOOSE A USERNAME</label><input id="s-user" required/></div>
+<div class="field"><label for="s-pass">CHOOSE A PASSWORD (12+ CHARACTERS)</label><input id="s-pass" type="password" autocomplete="new-password" required/></div>
+<button class="btn btn-green" type="submit" style="width:100%;justify-content:center">Create account <span>&rarr;</span></button>
+<p class="adm-msg" id="setupMsg" role="status"></p>
+</form>
+</section>
+
+<!-- Panel -->
+<div class="adm-app" id="app">
+<aside class="adm-side">
+<img src="assets/logo-dark.png" alt="Pinnacle Agribusiness"/>
+<button class="tab on" data-tab="overview" type="button">Overview</button>
+<button class="tab" data-tab="stats" type="button">Statistics</button>
+<button class="tab" data-tab="pages" type="button">Edit pages</button>
+<button class="tab" data-tab="media" type="button">Pictures and videos</button>
+<button class="tab" data-tab="gallery" type="button">Gallery</button>
+<button class="tab" data-tab="content" type="button">Contact and leaf</button>
+<button class="tab" data-tab="enquiries" type="button">Enquiries</button>
+<button class="tab" data-tab="publish" type="button">Publish <b class="pend" id="pendCount" style="display:none">0</b></button>
+<button class="tab" data-tab="settings" type="button">Settings</button>
+<button class="tab" data-tab="security" type="button">Security</button>
+<div class="sp"></div>
+<div class="who" id="who">Signed in</div>
+<button class="tab" id="themeBtn" type="button">Toggle theme</button>
+<button class="tab" id="logout" type="button">Sign out</button>
+</aside>
+
+<main class="adm-main">
+
+<!-- OVERVIEW -->
+<section class="adm-panel on" id="p-overview">
+<h2>Overview</h2>
+<p class="lead">Status of the website and quick links to the channels your customers use.</p>
+<div class="adm-grid">
+<div class="adm-tile"><small>Mobile</small><strong id="o-phone">-</strong></div>
+<div class="adm-tile"><small>WhatsApp</small><strong id="o-wa">-</strong></div>
+<div class="adm-tile"><small>Email</small><strong id="o-mail" style="font-size:1rem;word-break:break-all">-</strong></div>
+<div class="adm-tile"><small>Announcement leaf</small><strong id="o-banner">-</strong></div>
+</div>
+<div class="adm-box"><h3>Site health</h3><div class="health" id="health"></div></div>
+<div class="adm-box"><h3>Quick links</h3>
+<div class="social-row">
+<a href="https://mail.google.com/" target="_blank" rel="noopener"><span>Gmail inbox</span></a>
+<a href="https://web.whatsapp.com/" target="_blank" rel="noopener"><span>WhatsApp Web</span></a>
+<a href="https://search.google.com/search-console" target="_blank" rel="noopener"><span>Google Search Console</span></a>
+<a href="index.html" target="_blank"><span>View website</span></a>
+</div></div>
+</section>
+
+<!-- SITE CONTENT -->
+<section class="adm-panel" id="p-content">
+<h2>Site content</h2>
+<p class="lead">Edit contact details, social links and the announcement banner. Changes are shown instantly in preview on this browser. To publish them for everyone, download <b>site.json</b> and replace <b>data/site.json</b> in your repository.</p>
+<div class="adm-box"><h3>Contact details</h3>
+<div class="adm-form">
+<div class="field"><label>MOBILE</label><input data-k="phone"/></div>
+<div class="field"><label>WHATSAPP</label><input data-k="whatsapp"/></div>
+<div class="field"><label>EMAIL</label><input data-k="email" type="email"/></div>
+<div class="field"><label>OPENING HOURS</label><input data-k="hours"/></div>
+<div class="field"><label>UGANDA ADDRESS (HQ)</label><input data-k="addressHQ"/></div>
+<div class="field"><label>SOUTH SUDAN ADDRESS</label><input data-k="addressJuba"/></div>
+</div></div>
+<div class="adm-box"><h3>Social media</h3>
+<div class="adm-form">
+<div class="field"><label>INSTAGRAM HANDLE</label><input data-k="instagramHandle"/></div>
+<div class="field"><label>INSTAGRAM URL</label><input data-k="instagramUrl"/></div>
+<div class="field"><label>X HANDLE</label><input data-k="xHandle"/></div>
+<div class="field"><label>X URL</label><input data-k="xUrl"/></div>
+<div class="field"><label>FACEBOOK PAGE NAME</label><input data-k="facebookName"/></div>
+<div class="field"><label>FACEBOOK PAGE URL</label><input data-k="facebookUrl"/></div>
+</div>
+<p class="form-note">Tip: paste the exact link to your Facebook page into the Facebook URL field so visitors land on it directly.</p></div>
+<div class="adm-box"><h3>Announcement leaf</h3>
+<div class="adm-form">
+<div class="field full"><label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)"><input type="checkbox" id="b-enabled" style="width:auto"/> Show the announcement as a floating leaf on every page</label></div>
+<div class="field full"><label>LEAF TEXT (KEEP IT SHORT, UP TO 70 CHARACTERS)</label><input id="b-text" maxlength="70" placeholder="New: Pinnacle Coffee now in more stores"/></div>
+<div class="field"><label>LINK (OPTIONAL)</label><input id="b-link" placeholder="services.html#coffee"/></div>
+<div class="field"><label>LINK LABEL</label><input id="b-label" placeholder="Learn more"/></div>
+</div></div>
+<div class="adm-box"><h3>Contact form</h3>
+<div class="adm-form"><div class="field full"><label>WEB3FORMS ACCESS KEY (OPTIONAL, MORE RELIABLE THAN THE DEFAULT SERVICE)</label><input data-k="web3formsKey" placeholder="Paste the key emailed to you by web3forms.com"/></div><div class="field full"><label>FORM ENDPOINT (DEFAULT SERVICE)</label><input data-k="formEndpoint"/></div></div>
+<p class="form-note">Messages from the contact form are delivered by email through this endpoint. Change it only if you move to another form service.</p></div>
+<div class="adm-actions">
+<button class="btn btn-outline" id="preview" type="button">Preview on site</button>
+<button class="btn btn-green" id="download" type="button">Download site.json</button>
+<button class="btn btn-outline" id="resetDraft" type="button">Discard changes</button>
+</div>
+<p class="adm-msg" id="contentMsg"></p>
+</section>
+
+<!-- ENQUIRIES -->
+<section class="adm-panel" id="p-enquiries">
+<h2>Enquiries</h2>
+<p class="lead">Messages sent through the website contact form are delivered to the email address in Site content. They do not pass through this panel.</p>
+<div id="inboxBox" style="display:none"><div class="adm-box"><h3>Inbox</h3><div id="inbox" class="inbox"></div></div></div>
+<div class="adm-note" id="fsNote"><b>First-time setup.</b> The form service sends a one-time activation email to your inbox the first time a message is submitted. Open it and confirm once, then every later enquiry arrives normally. Use the test below to trigger it.</div>
+<div class="adm-box"><h3>Send a test enquiry</h3>
+<p style="color:var(--muted);font-size:14px">Submits a sample message through the live form endpoint so you can confirm delivery.</p>
+<div class="adm-actions"><button class="btn btn-green" id="testForm" type="button">Send test enquiry</button></div>
+<p class="adm-msg" id="testMsg"></p></div>
+</section>
+
+<!-- SECURITY -->
+<section class="adm-panel" id="p-security">
+<h2>Security</h2>
+<p class="lead">Change the admin password. The panel stores only a salted hash, never the password itself.</p>
+<div class="adm-note"><b>Important.</b> This website is static, so the sign-in protects the panel from casual visitors but is not server-grade security. Use a long, unique password, keep the repository private if you can, and never share the password in chat or email.</div>
+<div class="adm-box"><h3>Change password</h3>
+<div class="adm-form">
+<div class="field"><label>CURRENT PASSWORD</label><input id="cur" type="password" autocomplete="current-password"/></div>
+<div class="field"><label>NEW USERNAME (OPTIONAL)</label><input id="newUser" autocomplete="off"/></div>
+<div class="field"><label>NEW PASSWORD (12+ CHARACTERS)</label><input id="np1" type="password" autocomplete="new-password"/></div>
+<div class="field"><label>CONFIRM NEW PASSWORD</label><input id="np2" type="password" autocomplete="new-password"/></div>
+</div>
+<div class="adm-actions"><button class="btn btn-green" id="genPw" type="button">Generate new credentials</button></div>
+<p class="adm-msg" id="secMsg"></p>
+<div class="adm-code" id="secCode" style="display:none"></div>
+<p class="form-note" id="secHelp" style="display:none">Replace the entire contents of <b>js/admin-config.js</b> in your repository with the block above, then commit. The new password applies after the site redeploys.</p>
+</div>
+</section>
+
+<!-- STATISTICS -->
+<section class="adm-panel" id="p-stats">
+<h2>Statistics</h2>
+<p class="lead">Visits, messages, clicks and time spent on the site. Figures come from your GoatCounter analytics account (free, no cookies).</p>
+<div class="st-bar">
+<span class="st-pill" id="stMode">Not connected</span>
+<select id="stRange"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select>
+<button class="btn btn-outline" id="stRefresh" type="button">Refresh</button>
+<button class="btn btn-outline" id="stDemo" type="button">View demo data</button>
+<button class="btn btn-outline" id="stCsv" type="button">Export CSV</button>
+<a class="btn btn-outline" id="stOpen" href="https://www.goatcounter.com/signup" target="_blank" rel="noopener">Open GoatCounter</a>
+</div>
+<p class="adm-msg" id="stMsg"></p>
+<div class="kpis" id="kpis"></div>
+<div class="charts">
+<div class="adm-box wide"><h3>Visits per day</h3><div id="chDays" class="chart"></div></div>
+<div class="adm-box"><h3>Visits by hour of day (UTC)</h3><div id="chHours" class="chart"></div></div>
+<div class="adm-box"><h3>Top pages</h3><div id="chPages" class="chart"></div></div>
+<div class="adm-box"><h3>Actions taken</h3><div id="chActions" class="chart"></div></div>
+<div class="adm-box"><h3>Devices</h3><div id="chDevices" class="chart"></div></div>
+<div class="adm-box"><h3>Where visitors come from</h3><div id="chRefs" class="chart"></div></div>
+<div class="adm-box"><h3>Countries</h3><div id="chCountries" class="chart"></div></div>
+</div>
+</section>
+
+<!-- EDIT PAGES -->
+<section class="adm-panel" id="p-pages">
+<h2>Edit pages</h2>
+<p class="lead">Change the words on any page. Edits are saved as a draft in this browser, shown instantly with Preview, and go live when you press Publish. Use *word* for emphasis, **word** for bold and Enter for a new line.</p>
+<div class="st-bar">
+<select id="pgSelect"><option value="index">Home</option><option value="services">Services</option><option value="about">About</option><option value="team">Team</option><option value="contact">Contact</option></select>
+<input id="pgSearch" placeholder="Search text on this page" style="flex:1;min-width:180px"/>
+<button class="btn btn-outline" id="pgPreview" type="button">Preview page</button>
+</div>
+<div id="pgList" class="pg-list"></div>
+</section>
+
+<!-- MEDIA -->
+<section class="adm-panel" id="p-media">
+<h2>Pictures and videos</h2>
+<p class="lead">Replace any picture or video already on the site. The new file takes the place of the old one everywhere it is used. Pictures are resized and compressed for you. Videos must be MP4 and under 25 MB.</p>
+<div class="st-bar"><button class="btn btn-outline" id="mdScan" type="button">Reload library</button><input id="mdSearch" placeholder="Filter by name or page" style="flex:1;min-width:180px"/></div>
+<div id="mdGrid" class="md-grid"></div>
+</section>
+
+<!-- GALLERY -->
+<section class="adm-panel" id="p-gallery">
+<h2>Gallery</h2>
+<p class="lead">Add new pictures and videos to the Our work gallery on the Services page. New items appear first. Built-in gallery items can be replaced in Pictures and videos.</p>
+<div class="adm-box"><h3>Add to gallery</h3>
+<div class="adm-form">
+<div class="field"><label>PICTURE OR VIDEO</label><input id="gFile" type="file" accept="image/*,video/mp4"/></div>
+<div class="field"><label>CATEGORY</label><select id="gCat"><option value="coffee">Coffee</option><option value="nursery">Nurseries</option><option value="field">Crops and livestock</option><option value="people">Training and events</option></select></div>
+<div class="field full"><label>CAPTION</label><input id="gCap" maxlength="40" placeholder="Short caption, for example Coffee harvest"/></div>
+</div>
+<div class="adm-actions"><button class="btn btn-green" id="gAdd" type="button">Add to gallery</button></div>
+<p class="adm-msg" id="gMsg"></p></div>
+<div class="adm-box"><h3>Added items</h3><div id="gList" class="md-grid"></div></div>
+</section>
+
+<!-- PUBLISH -->
+<section class="adm-panel" id="p-publish">
+<h2>Publish</h2>
+<p class="lead">Everything you changed waits here. It is published straight to your own server when your hosting has the Pinnacle server tools, or to GitHub if you connected it, or you can download an update package and upload it with your host's file manager or FTP.</p>
+<div class="adm-box"><h3>Waiting to publish</h3><div id="pubList" class="pub-list"></div>
+<p class="st-pill" id="pubMode" style="display:inline-block;margin-bottom:14px">Checking</p>
+<div class="adm-actions"><button class="btn btn-green" id="pubAll" type="button">Publish all changes</button><button class="btn btn-outline" id="pubZip" type="button">Download update package (.zip)</button><button class="btn btn-outline" id="pubClear" type="button">Discard all</button></div>
+<p class="adm-msg" id="pubMsg"></p><div class="adm-code" id="pubLog" style="display:none"></div></div>
+</section>
+
+<!-- SETTINGS -->
+<section class="adm-panel" id="p-settings">
+<h2>Settings</h2>
+<p class="lead">Statistics work on any host. Publishing works on your own server, through GitHub, or by downloading an update package.</p>
+<div class="adm-box"><h3>1. Visitor statistics (GoatCounter)</h3>
+<p style="color:var(--muted);font-size:14px;margin-bottom:14px">Create a free account at goatcounter.com. Choose a site code (the part before .goatcounter.com), then in GoatCounter open Settings, API, and create a token that can read statistics.</p>
+<div class="adm-form">
+<div class="field"><label>SITE CODE</label><input id="gcCode" placeholder="pinnacle"/></div>
+<div class="field"><label>API TOKEN (STAYS IN THIS BROWSER)</label><input id="gcToken" type="password" autocomplete="off"/></div>
+</div></div>
+<div class="adm-box"><h3>2. Your own hosting (recommended once you have a domain)</h3>
+<p style="color:var(--muted);font-size:14px;margin-bottom:12px">Upload the <b>api</b> folder with the rest of the site to a host that runs PHP. The admin panel then signs you in securely, publishes edits and uploads straight to your hosting, and keeps contact-form messages in an inbox. Nothing here depends on GitHub.</p>
+<p class="st-pill" id="srvStatus" style="display:inline-block">Checking</p>
+<div class="adm-actions"><button class="btn btn-outline" id="srvCheck" type="button">Run server check</button></div>
+<div class="adm-code" id="srvReport" style="display:none"></div></div>
+<div class="adm-box"><h3>3. Temporary: publish through GitHub Pages (optional)</h3>
+<p style="color:var(--muted);font-size:14px;margin-bottom:14px">Create a fine-grained token at github.com/settings/tokens with access to this repository only and the permission <b>Contents: Read and write</b>.</p>
+<div class="adm-form">
+<div class="field"><label>GITHUB USERNAME OR ORGANISATION</label><input id="ghOwner"/></div>
+<div class="field"><label>REPOSITORY NAME</label><input id="ghRepo"/></div>
+<div class="field"><label>BRANCH</label><input id="ghBranch" placeholder="main"/></div>
+<div class="field"><label>ACCESS TOKEN</label><input id="ghToken" type="password" autocomplete="off"/></div>
+<div class="field full"><label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)"><input type="checkbox" id="ghRemember" style="width:auto"/> Remember the tokens on this device (otherwise they are forgotten when you close the tab)</label></div>
+</div></div>
+<div class="adm-actions"><button class="btn btn-green" id="setSave" type="button">Save settings</button><button class="btn btn-outline" id="ghTest" type="button">Test GitHub connection</button></div>
+<p class="adm-msg" id="setMsg"></p>
+</section>
+
+</main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/site.js"></script>
+<script src="js/admin-config.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/admin-stats.js"></script>
+<script src="js/admin-cms.js"></script>
+</body>
+</html>

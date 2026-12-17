@@ -1,0 +1,25 @@
+{
+  "phone": "+256 780 692 311",
+  "whatsapp": "+256 758 539 758",
+  "email": "pinnacleagribusiness@gmail.com",
+  "addressHQ": "Bbuto, Namanve, Kampala, Uganda",
+  "addressJuba": "Gudele 1, Juba, South Sudan",
+  "hours": "7 days a week, 8:00 AM to 6:00 PM",
+  "instagramHandle": "pinnacle_agrib_co_ltd",
+  "instagramUrl": "https://www.instagram.com/pinnacle_agrib_co_ltd/",
+  "xHandle": "@pinnacle_agrib_co_ltd",
+  "xUrl": "https://x.com/pinnacle_agrib_co_ltd",
+  "facebookName": "Pinnacle Agri-Business Co. Ltd",
+  "facebookUrl": "https://www.facebook.com/search/top?q=Pinnacle%20Agri-Business%20Co.%20Ltd",
+  "formEndpoint": "https://formsubmit.co/ajax/pinnacleagribusiness@gmail.com",
+  "banner": {
+    "enabled": false,
+    "text": "",
+    "link": "",
+    "linkLabel": ""
+  },
+  "analytics": {
+    "code": ""
+  },
+  "web3formsKey": ""
+}
